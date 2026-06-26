@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink-900 antialiased; }
+  ::selection { @apply bg-brass-300; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 font-semibold text-sm px-4 py-2.5 rounded-sm transition-all duration-150 whitespace-nowrap leading-none; }
+  .btn-primary { @apply bg-green-900 text-white hover:bg-green-800; }
+  .btn-brass   { @apply bg-brass-500 text-[#231a06] hover:bg-brass-300; }
+  .btn-ghost   { @apply bg-transparent text-green-900 border border-line hover:bg-green-50 hover:border-green-600; }
+  .btn-sm      { @apply px-3 py-1.5 text-xs; }
+  .btn-lg      { @apply px-6 py-3.5 text-[15px]; }
+  .btn:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  .card        { @apply bg-white border border-line rounded-DEFAULT shadow-sm; }
+  .card-p      { @apply p-5; }
+
+  .field label { @apply block text-[13px] font-semibold mb-1.5 text-ink-700; }
+  .field input, .field select, .field textarea {
+    @apply w-full border border-line rounded-sm px-3 py-2.5 text-[15px] bg-white
+           focus:border-green-600 focus:ring-2 focus:ring-green-50 focus:outline-none transition-all;
+  }
+  .field .hint { @apply text-xs text-ink-500 mt-1; }
+  .field .err  { @apply text-xs text-red-600 mt-1 font-medium; }
+
+  .chip        { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-green-50 text-green-700 border border-line-2; }
+  .chip-brass  { @apply bg-brass-100 text-brass-700 border-[#EFE0BD]; }
+  .chip-ink    { @apply bg-[#EEF1EF] text-ink-700; }
+
+  .badge-verify { @apply inline-flex items-center gap-1 text-[11px] font-bold text-green-700 bg-green-100 px-2 py-0.5 rounded-full border border-[#C5DDD2]; }
+
+  .status-badge { @apply inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full; }
+  .status-ok    { @apply bg-green-100 text-green-700; }
+  .status-warn  { @apply bg-brass-100 text-brass-700; }
+  .status-danger { @apply bg-red-50 text-red-600; }
+  .status-info  { @apply bg-blue-50 text-blue-700; }
+
+  .eyebrow { @apply text-[11px] font-semibold tracking-[.14em] uppercase text-brass-700; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { @apply bg-line rounded; }
